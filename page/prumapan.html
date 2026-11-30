@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perhitungan Masadepan Mapan - PRUMapan</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy-primary: #19446c;
+            --navy-dark: #11304d;
+            --orange-accent: #eb6b24;
+            --gold-highlight: #facc15;
+            --input-bg: #f0f7ff;
+            --input-border: #8ab4e8;
+            --bg-page: #eef2f6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+
+        .main-container {
+            max-width: 1120px;
+            margin: 25px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(25, 68, 108, 0.12);
+            overflow: hidden;
+            border: 1px solid #d1dce8;
+        }
+
+        .banner-navy {
+            background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            padding: 18px 24px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .section-header {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            padding: 9px 16px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+        }
+
+        .total-bar {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            padding: 10px 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-input-custom {
+            background-color: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            color: var(--navy-dark);
+            font-weight: 700;
+            border-radius: 5px;
+            padding: 6px 10px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input-custom:focus {
+            background-color: #ffffff;
+            border-color: var(--navy-primary);
+            box-shadow: 0 0 0 3px rgba(25, 68, 108, 0.15);
+            outline: none;
+        }
+
+        .output-box-navy {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 36px;
+            height: 37.6px;
+        }
+
+        .rp-prefix {
+            font-weight: 700;
+            color: var(--navy-primary);
+            min-width: 28px;
+        }
+
+        .row-item {
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            align-items: center;
+        }
+
+        .row-item:last-child {
+            border-bottom: none;
+        }
+
+        .manfaat-card {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 18px 22px;
+        }
+
+        .manfaat-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background-color: var(--navy-primary);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .manfaat-list {
+            margin-bottom: 0;
+            padding-left: 2.2rem;
+        }
+
+        .manfaat-list li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .text-gold {
+            color: var(--gold-highlight);
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .main-container {
+                box-shadow: none;
+                margin: 0;
+                border: none;
+                max-width: 100%;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .banner-navy,
+            .section-header,
+            .total-bar,
+            .output-box-navy {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-2">
+        <!-- Action Toolbar -->
+        <div class="d-flex justify-content-end gap-2 mb-2 no-print" style="max-width: 1120px; margin: 0 auto;">
+            <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" onclick="resetForm()">Reset
+                Data</button>
+            <button type="button" class="btn btn-primary btn-sm fw-semibold"
+                style="background-color: var(--navy-primary); border-color: var(--navy-primary);"
+                onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+
+        <div class="main-container">
+            <!-- HEADER UTAMA -->
+            <div class="banner-navy fs-4">
+                PERHITUNGAN MASADEPAN MAPAN
+            </div>
+
+            <div class="p-4">
+                <!-- IDENTITAS PESERTA -->
+                <div class="row g-3 mb-4 bg-light p-3 rounded-3 border">
+                    <div class="col-md-6">
+                        <div class="row align-items-center mb-2">
+                            <label class="col-5 fw-bold text-uppercase small">NAMA</label>
+                            <div class="col-7">
+                                <input type="text" id="namaPeserta" class="form-control form-input-custom"
+                                    placeholder="XXX XXX XXX">
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <label class="col-5 fw-bold text-uppercase small">TANGGAL LAHIR</label>
+                            <div class="col-7">
+                                <input type="date" id="tglLahir" class="form-control form-input-custom"
+                                    onchange="hitungUsiaOtomatis()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="row align-items-center mb-2">
+                            <label class="col-5 fw-bold text-uppercase small">USIA</label>
+                            <div class="col-7">
+                                <input type="number" id="usiaMasuk" class="form-control form-input-custom text-center"
+                                    value="30" min="19" max="45" oninput="sinkronRateDariUsia()">
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <label class="col-5 fw-bold text-uppercase small">RATE MAPAN</label>
+                            <div class="col-7">
+                                <input type="number" id="rateMapan" class="form-control form-input-custom text-center"
+                                    value="3.00" step="0.01" min="0.1" max="20" oninput="hitungSemua()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 1: KEBUTUHAN HIDUP HARI INI VS USIA 55 - 75 TAHUN -->
+                <div class="row g-4 mb-4">
+                    <!-- Kolom Kiri: Kebutuhan Hidup Hari Ini -->
+                    <div class="col-lg-6">
+                        <div class="section-header mb-2"><span class="h6"><b>KEBUTUHAN HIDUP</b></span></div>
+                        <div class="text-center fw-bold text-muted py-1 h6" style="margin-bottom: 15px;"><b>HARI INI</b>
+                        </div>
+
+                        <div class="row row-item mb-2">
+                            <div class="col-6 fw-semibold small">PENGELUARAN PERBULAN</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="pengeluaranBulanNow"
+                                    class="form-control form-input-custom text-end currency-input" value="10.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+
+                        <div class="row total-bar mt-2 py-3 h6 mx-0">
+                            <div class="col-lg-6 fw-semibold px-0">KEBUTUHAN PERTAHUN</div>
+                            <div class="col-lg-6 d-flex align-items-center px-0">
+                                <div class="rp-prefix text-white">RP</div>
+                                <div class="ms-auto" id="totalKebNow">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kebutuhan Hidup Usia 55 - 75 Tahun -->
+                    <div class="col-lg-6">
+                        <div class="section-header mb-2">
+                            <span class="h6"><b>KEBUTUHAN HIDUP USIA <span class="text-gold">55 - 75</span> TAHUN</b></span>
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                            <div style="width: 110px;">
+                                <input type="number" id="inflasi" class="form-control form-input-custom text-end py-1"
+                                    value="6" step="0.5" min="0" max="50" oninput="hitungSemua()">
+                            </div>
+                            <span class="fw-bold">% INFLASI SETIAP TAHUN</span>
+                        </div>
+
+                        <div class="row row-item mb-2">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="pengeluaranTahunFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">KEBUTUHAN PERTAHUN</div>
+                        </div>
+
+                        <div class="row total-bar mt-2 py-3 h6 mx-0">
+                            <div class="col-lg-6 d-flex align-items-center px-0">
+                                <div class="rp-prefix text-white">RP</div>
+                                <div class="ms-auto" id="totalKebFuture">0</div>
+                            </div>
+                            <div class="col-lg-6 fw-semibold text-end px-0">KEBUTUHAN PENSIUN</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 2: SOLUSI KEBUTUHAN -->
+                <div class="mb-4">
+                    <div class="section-header mb-3 banner-navy fs-4">SOLUSI KEBUTUHAN</div>
+
+                    <div class="row g-4">
+                        <!-- Kiri: 100% Kebutuhan Hidup Usia 55 - 75 Tahun -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-2"><span class="h6"><b>100% KEBUTUHAN HIDUP USIA <span
+                                            class="text-gold">55 - 75</span> TAHUN</b></span></div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN PER BULAN</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Bulan">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item mb-2">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN PER TAHUN</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Tahun">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 fw-semibold px-0">TOTAL KEBUTUHAN</div>
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="totalKeb100">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kanan: Solusi Hidup Usia 55 - 75 Tahun (100% Terbantu Asuransi) -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>SOLUSI HIDUP USIA <span
+                                            class="text-gold">55 - 75</span> TAHUN</b></span></div>
+                            <div class="text-center fw-bold small py-1" style="color: var(--navy-primary);margin-bottom: 28px;">
+                                100% TERBANTU ASURANSI
+                            </div>
+
+                            <div class="row row-item mb-2">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="solusi100Tahun">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">SOLUSI PER TAHUN</div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="totalSolusi100">0</div>
+                                </div>
+                                <div class="col-lg-6 fw-semibold text-end px-0">SOLUSI KEBUTUHAN</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 3: SOLUSI LAINNYA (PRUMAPAN) -->
+                <div class="mb-4">
+                    <div class="section-header mb-3 banner-navy fs-4">SOLUSI LAINNYA</div>
+                    <div class="manfaat-card">
+                        <div class="mb-3">
+                            <div class="fw-bold mb-1" style="color: var(--navy-primary);">
+                                <span class="manfaat-number">1</span> MANFAAT DANA MAPAN
+                            </div>
+                            <ul class="manfaat-list small">
+                                <li><strong>Manfaat Dana Mapan Dijamin</strong><br>
+                                    Sejumlah manfaat berdasarkan faktor pengali terhadap premi tahunan yang dibayarkan
+                                    pada setiap akhir tahun polis mulai Usia Mapan (55 tahun) hingga usia 75 tahun (20
+                                    tahun setelah usia Mapan), selama polis aktif.</li>
+                                <li><strong>Fleksibilitas Pembayaran &amp; Percepatan</strong><br>
+                                    Dapat dipilih saat pengajuan polis (21 kali pembayaran sama setiap akhir tahun
+                                    polis, atau pembayaran lebih besar di tahun pertama diikuti pembayaran sama di tahun
+                                    berikutnya) dan tersedia fasilitas Manfaat Dana Mapan Dipercepat setelah melunasi
+                                    minimal 11 tahun premi berkala atau mencapai usia 45 tahun (mana yang paling akhir).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="fw-bold mb-1" style="color: var(--navy-primary);">
+                                <span class="manfaat-number">2</span> PERLINDUNGAN ASURANSI ATAS TERTANGGUNG
+                            </div>
+                            <ul class="manfaat-list small">
+                                <li><strong>Meninggal Dunia</strong><br>
+                                    Pembayaran manfaat meninggal dunia sesuai ketentuan polis apabila tertanggung
+                                    meninggal dunia dalam masa berlaku pertanggungan PRUMapan.</li>
+                                <li><strong>Meninggal Dunia akibat Kecelakaan</strong><br>
+                                    Tambahan santunan sebesar 1 kali atas manfaat meninggal dunia akibat kecelakaan,
+                                    dengan maksimum tambahan sebesar Rp2 miliar.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="fw-bold mb-1" style="color: var(--navy-primary);">
+                                <span class="manfaat-number">3</span> FITUR TAMBAHAN &amp; KETENTUAN POLIS
+                            </div>
+                            <ul class="manfaat-list small">
+                                <li><strong>Peningkatan Manfaat Dana Mapan</strong><br>
+                                    Nasabah dapat menambahkan premi tambahan di awal pengajuan polis untuk meningkatkan
+                                    Manfaat Dana Mapan <strong>(khusus untuk tertanggung usia &ge;37 tahun).</strong>
+                                </li>
+                                <li><strong>Seleksi Risiko &amp; Penebusan Polis</strong><br>
+                                    Tersedia kemudahan proses seleksi risiko sesuai ketentuan premi tahunan, serta
+                                    fasilitas pemulihan polis dan penebusan polis (surrender) dengan nilai tunai sesuai
+                                    ketentuan polis.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 4: SIMULASI KEBUTUHAN -->
+                <div class="mb-2">
+                    <div class="section-header mb-3 banner-navy fs-4">SIMULASI KEBUTUHAN</div>
+                    <div class="row g-4">
+                        <!-- Kiri: Skenario 100% Terbantu Asuransi -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>SOLUSI HIDUP USIA <span
+                                            class="text-gold">55 - 75</span> TAHUN</b></span></div>
+                            <div class="text-center fw-bold small py-2"
+                                style="color: var(--navy-primary); margin-bottom: 15px;">
+                                100% TERBANTU ASURANSI
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN PER TAHUN</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="sim100Tahun">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 fw-semibold px-0">SOLUSI KEBUTUHAN</div>
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="sim100Total">0</div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-bold small" style="color: var(--navy-primary);">KONTRIBUSI PER
+                                    BULAN</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <input type="text" id="kontribusi100"
+                                        class="form-control form-input-custom text-end currency-input" placeholder="0"
+                                        oninput="formatAndCalculate(this)">
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-bold small" style="color: var(--navy-primary);">PERIODE KONTRIBUSI
+                                    (TAHUN)</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix"></span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="periode100">26</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 fw-semibold px-0">TOTAL KONTRIBUSI</div>
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="totalKontribusi100">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kanan: Skenario Custom % Terbantu Asuransi -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>SOLUSI HIDUP USIA <span
+                                            class="text-gold">55 - 75</span> TAHUN</b></span></div>
+                            <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 mb-2 py-1">
+                                <div style="width: 85px;">
+                                    <input type="number" id="persenTerbantu"
+                                        class="form-control form-input-custom text-end py-1" value="70" min="0"
+                                        max="100" oninput="hitungSemua()">
+                                </div>
+                                <span class="fw-bold small" style="color: var(--navy-primary);">% TERBANTU
+                                    ASURANSI</span>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="simCustomTahun">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">SOLUSI PER TAHUN</div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="simCustomTotal">0</div>
+                                </div>
+                                <div class="col-lg-6 fw-semibold text-end px-0">SOLUSI KEBUTUHAN</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <input type="text" id="kontribusiCustom"
+                                        class="form-control form-input-custom text-end currency-input" placeholder="0"
+                                        oninput="formatAndCalculate(this)">
+                                </div>
+                                <div class="col-6 fw-bold small text-end" style="color: var(--navy-primary);">KONTRIBUSI
+                                    PER BULAN</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix"></span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="periodeCustom">26</span></div>
+                                </div>
+                                <div class="col-6 fw-bold small text-end" style="color: var(--navy-primary);">PERIODE
+                                    KONTRIBUSI (TAHUN)</div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="totalKontribusiCustom">0</div>
+                                </div>
+                                <div class="col-lg-6 fw-semibold text-end px-0">TOTAL KONTRIBUSI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER BANNER -->
+            <div class="banner-navy fs-5">
+                PILIHAN TERBAIKMU SECERAH MASA DEPAN ANAKMU
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatRupiah(angka) {
+            if (isNaN(angka) || angka === null) return "0";
+            return Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function parseRupiah(str) {
+            if (!str) return 0;
+            const cleaned = str.toString().replace(/\./g, '').replace(/[^0-9]/g, '');
+            return parseInt(cleaned, 10) || 0;
+        }
+
+        function formatAndCalculate(inputElement) {
+            const rawVal = parseRupiah(inputElement.value);
+            inputElement.value = rawVal === 0 && inputElement.value === "" ? "" : formatRupiah(rawVal);
+            hitungSemua();
+        }
+
+        // Tabel rate pengali PRUMapan (Pilihan 1 - 21x bayar usia 55-75 tahun) berdasarkan usia masuk (Next Birthday)
+        const RATE_PRUMAPAN = {
+            19: { masaBayar: 37, pengali: 5.80 },
+            20: { masaBayar: 36, pengali: 5.50 },
+            21: { masaBayar: 35, pengali: 5.20 },
+            22: { masaBayar: 34, pengali: 4.90 },
+            23: { masaBayar: 33, pengali: 4.60 },
+            24: { masaBayar: 32, pengali: 4.35 },
+            25: { masaBayar: 31, pengali: 4.10 },
+            26: { masaBayar: 30, pengali: 3.85 },
+            27: { masaBayar: 29, pengali: 3.60 },
+            28: { masaBayar: 28, pengali: 3.40 },
+            29: { masaBayar: 27, pengali: 3.20 },
+            30: { masaBayar: 26, pengali: 3.00 },
+            31: { masaBayar: 25, pengali: 2.82 },
+            32: { masaBayar: 24, pengali: 2.64 },
+            33: { masaBayar: 23, pengali: 2.46 },
+            34: { masaBayar: 22, pengali: 2.30 },
+            35: { masaBayar: 21, pengali: 2.15 },
+            36: { masaBayar: 20, pengali: 2.00 },
+            37: { masaBayar: 19, pengali: 1.86 },
+            38: { masaBayar: 18, pengali: 1.71 },
+            39: { masaBayar: 17, pengali: 1.56 },
+            40: { masaBayar: 16, pengali: 1.42 },
+            41: { masaBayar: 15, pengali: 1.29 },
+            42: { masaBayar: 14, pengali: 1.17 },
+            43: { masaBayar: 13, pengali: 1.06 },
+            44: { masaBayar: 12, pengali: 0.95 },
+            45: { masaBayar: 11, pengali: 0.85 }
+        };
+
+        function hitungUsiaOtomatis() {
+            const tglStr = document.getElementById('tglLahir').value;
+            if (!tglStr) return;
+
+            const birthDate = new Date(tglStr);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            // Usia masuk asuransi umumnya Next Birthday (ANB), dibatasi 19 - 45 tahun
+            const anb = Math.min(45, Math.max(19, age + 1));
+            document.getElementById('usiaMasuk').value = anb;
+            sinkronRateDariUsia();
+        }
+
+        function sinkronRateDariUsia() {
+            const usiaVal = parseInt(document.getElementById('usiaMasuk').value) || 30;
+            const usiaClamped = Math.min(45, Math.max(19, usiaVal));
+            const info = RATE_PRUMAPAN[usiaClamped];
+            if (info) {
+                document.getElementById('rateMapan').value = info.pengali.toFixed(2);
+            }
+            hitungSemua();
+        }
+
+        function hitungSemua() {
+            const usiaVal = parseInt(document.getElementById('usiaMasuk').value) || 30;
+            const usiaClamped = Math.min(45, Math.max(19, usiaVal));
+            const info = RATE_PRUMAPAN[usiaClamped] || { masaBayar: 26, pengali: 3.00 };
+            const masaBayar = info.masaBayar;
+            const pengali = parseFloat(document.getElementById('rateMapan').value) || info.pengali;
+            const gapKe55 = Math.max(0, 55 - usiaVal);
+
+            // 1. Kebutuhan Hidup Hari Ini (Total 21 tahun masa mapan usia 55 - 75 = 252 bulan)
+            const pengeluaranBulanNow = parseRupiah(document.getElementById('pengeluaranBulanNow').value);
+            const totalKebNow = pengeluaranBulanNow * 12;
+            document.getElementById('totalKebNow').textContent = formatRupiah(totalKebNow);
+
+            // 2. Kebutuhan Hidup Usia 55 - 75 Tahun (Setelah Inflasi hingga usia 55)
+            const inflasiPersen = parseFloat(document.getElementById('inflasi').value) || 0;
+            const faktorInflasi = Math.pow(1 + (inflasiPersen / 100), gapKe55);
+
+            const pengeluaranBulanFuture = pengeluaranBulanNow * faktorInflasi;
+            const pengeluaranTahunFuture = pengeluaranBulanFuture * 12;
+            const kebutuhanTahunFuture = pengeluaranBulanFuture * 12;
+            const totalKebFuture = kebutuhanTahunFuture * 21;
+
+            document.getElementById('pengeluaranTahunFuture').textContent = formatRupiah(pengeluaranTahunFuture);
+            document.getElementById('totalKebFuture').textContent = formatRupiah(totalKebFuture);
+
+            // 3. Solusi Kebutuhan (Kiri: 100% Kebutuhan Hidup | Kanan: Solusi 100% Terbantu Asuransi)
+            document.getElementById('keb100Bulan').textContent = formatRupiah(pengeluaranBulanFuture);
+            document.getElementById('keb100Tahun').textContent = formatRupiah(kebutuhanTahunFuture);
+            document.getElementById('totalKeb100').textContent = formatRupiah(totalKebFuture);
+
+            document.getElementById('solusi100Tahun').textContent = formatRupiah(kebutuhanTahunFuture);
+            document.getElementById('totalSolusi100').textContent = formatRupiah(totalKebFuture);
+
+            // 4. Simulasi Kebutuhan (Kiri: 100% Terbantu Asuransi)
+            document.getElementById('sim100Tahun').textContent = formatRupiah(kebutuhanTahunFuture);
+            document.getElementById('sim100Total').textContent = formatRupiah(totalKebFuture);
+
+            const kontribusi100Input = parseRupiah(document.getElementById('kontribusi100').value);
+            const kontribusi100Efektif = kontribusi100Input > 0
+                ? kontribusi100Input
+                : Math.ceil((kebutuhanTahunFuture / pengali) / 10000) * 10000;
+
+            if (kontribusi100Input === 0) {
+                document.getElementById('kontribusi100').placeholder = formatRupiah(kontribusi100Efektif/12);
+            }
+
+            document.getElementById('periode100').textContent = masaBayar;
+            const totalKontribusi100 = kontribusi100Efektif * masaBayar;
+            document.getElementById('totalKontribusi100').textContent = formatRupiah(totalKontribusi100);
+
+            // 5. Simulasi Kebutuhan (Kanan: Custom % Terbantu Asuransi)
+            const rasio = Math.max(0, Math.min(100, parseFloat(document.getElementById('persenTerbantu').value) || 0)) / 100;
+            const simCustomTahun = kebutuhanTahunFuture * rasio;
+            const simCustomTotal = totalKebFuture * rasio;
+
+            document.getElementById('simCustomTahun').textContent = formatRupiah(simCustomTahun);
+            document.getElementById('simCustomTotal').textContent = formatRupiah(simCustomTotal);
+
+            const kontribusiCustomInput = parseRupiah(document.getElementById('kontribusiCustom').value);
+            const kontribusiCustomEfektif = kontribusiCustomInput > 0
+                ? kontribusiCustomInput
+                : Math.ceil((simCustomTahun / pengali) / 10000) * 10000;
+
+            if (kontribusiCustomInput === 0) {
+                document.getElementById('kontribusiCustom').placeholder = formatRupiah(kontribusiCustomEfektif/12);
+            }
+
+            document.getElementById('periodeCustom').textContent = masaBayar;
+            const totalKontribusiCustom = kontribusiCustomEfektif * masaBayar;
+            document.getElementById('totalKontribusiCustom').textContent = formatRupiah(totalKontribusiCustom);
+        }
+
+        function resetForm() {
+            document.getElementById('namaPeserta').value = "";
+            document.getElementById('tglLahir').value = "";
+            document.getElementById('usiaMasuk').value = 30;
+            document.getElementById('rateMapan').value = "3.00";
+            document.getElementById('pengeluaranBulanNow').value = "10.000.000";
+            document.getElementById('inflasi').value = 6;
+            document.getElementById('persenTerbantu').value = 70;
+            document.getElementById('kontribusi100').value = "";
+            document.getElementById('kontribusiCustom').value = "";
+            hitungSemua();
+        }
+
+        window.addEventListener('DOMContentLoaded', hitungSemua);
+    </script>
+
+</body>
+
+</html>
