@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perhitungan Biaya Kuliah Anak - PRUTahapan Cemerlang</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy-primary: #19446c;
+            --navy-dark: #11304d;
+            --navy-sub: #235789;
+            --orange-accent: #eb6b24;
+            --input-bg: #f0f7ff;
+            --input-border: #8ab4e8;
+            --bg-page: #eef2f6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+
+        .main-container {
+            max-width: 1120px;
+            margin: 25px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(25, 68, 108, 0.12);
+            overflow: hidden;
+            border: 1px solid #d1dce8;
+        }
+
+        .banner-navy {
+            background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            padding: 18px 24px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .section-header {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            padding: 9px 16px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+        }
+
+        .section-header-orange {
+            background-color: var(--orange-accent);
+            color: #ffffff;
+            padding: 9px 16px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(235, 107, 36, 0.25);
+        }
+
+        .jenjang-subheader {
+            background-color: var(--navy-sub);
+            color: #ffffff;
+            padding: 6px 14px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 5px;
+            letter-spacing: 0.4px;
+            font-size: 0.82rem;
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
+
+        .subtotal-bar {
+            background-color: #2b5b8c;
+            color: #ffffff;
+            padding: 7px 12px;
+            font-weight: 700;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            margin-top: 4px;
+            margin-bottom: 6px;
+        }
+
+        .total-bar {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            padding: 10px 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-bar-orange {
+            background-color: var(--orange-accent);
+            color: #ffffff;
+            padding: 10px 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(235, 107, 36, 0.25);
+        }
+
+        .form-input-custom {
+            background-color: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            color: var(--navy-dark);
+            font-weight: 700;
+            border-radius: 5px;
+            padding: 6px 10px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input-custom:focus {
+            background-color: #ffffff;
+            border-color: var(--navy-primary);
+            box-shadow: 0 0 0 3px rgba(25, 68, 108, 0.15);
+            outline: none;
+        }
+
+        .output-box-navy {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 36px;
+            height: 37.6px;
+        }
+
+        .usia-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            background-color: #e2e8f0;
+            color: var(--navy-dark);
+            font-weight: 800;
+            font-size: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .rp-prefix {
+            font-weight: 700;
+            color: var(--navy-primary);
+            min-width: 28px;
+        }
+
+        .row-item {
+            padding: 5px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            align-items: center;
+        }
+
+        .row-item:last-child {
+            border-bottom: none;
+        }
+
+        .manfaat-card {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 18px 22px;
+        }
+
+        .manfaat-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background-color: var(--navy-primary);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .manfaat-list {
+            margin-bottom: 0;
+            padding-left: 2.2rem;
+        }
+
+        .manfaat-list li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .small{
+            font-size: .865em!important;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .main-container {
+                box-shadow: none;
+                margin: 0;
+                border: none;
+                max-width: 100%;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .banner-navy,
+            .section-header,
+            .section-header-orange,
+            .jenjang-subheader,
+            .subtotal-bar,
+            .total-bar,
+            .total-bar-orange,
+            .output-box-navy,
+            .usia-pill {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-2">
+        <!-- Action Toolbar -->
+        <div class="d-flex justify-content-end gap-2 mb-2 no-print" style="max-width: 1120px; margin: 0 auto;">
+            <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" onclick="resetForm()">Reset
+                Data</button>
+            <button type="button" class="btn btn-primary btn-sm fw-semibold"
+                style="background-color: var(--navy-primary); border-color: var(--navy-primary);"
+                onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+
+        <div class="main-container">
+            <!-- HEADER UTAMA -->
+            <div class="banner-navy fs-4">
+                PERHITUNGAN BIAYA SEKOLAH ANAK
+            </div>
+
+            <div class="p-4">
+                <!-- IDENTITAS ANAK -->
+                <div class="row g-3 mb-4 bg-light p-3 rounded-3 border">
+                    <div class="col-md-6">
+                        <div class="row align-items-center mb-2">
+                            <label class="col-5 fw-bold text-uppercase small">NAMA ANAK</label>
+                            <div class="col-7">
+                                <input type="text" id="namaAnak" class="form-control form-input-custom"
+                                    placeholder="XXX XXX XXX">
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <label class="col-5 fw-bold text-uppercase small">TANGGAL LAHIR</label>
+                            <div class="col-7">
+                                <input type="date" id="tglLahir" class="form-control form-input-custom"
+                                    onchange="hitungUsiaOtomatis()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="row align-items-center mb-2">
+                            <label class="col-6 fw-bold text-uppercase small">USIA ANAK</label>
+                            <div class="col-6">
+                                <input type="number" id="usiaAnak" class="form-control form-input-custom text-center"
+                                    value="0" min="0" max="20" oninput="hitungSemua()">
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <label class="col-6 fw-bold text-uppercase small">USIA MASUK KULIAH</label>
+                            <div class="col-6">
+                                <input type="number" id="usiaKuliah" class="form-control form-input-custom text-center"
+                                    value="18" min="15" max="25" oninput="hitungSemua()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 1: BIAYA PENDIDIKAN HARI INI VS SETELAH GAP USIA -->
+                <div class="row g-4 mb-4">
+                    <!-- Kolom Kiri: Biaya Hari Ini -->
+                    <div class="col-lg-6">
+                        <div class="section-header-orange mb-2"><span class="h5"><b>BIAYA PENDIDIKAN</b></span></div>
+                        <div class="text-center fw-bold text-muted py-1 h6" style="margin-bottom: 16.5px;"><b>HARI INI</b>
+                        </div>
+
+                        <!-- BIAYA MASUK KULIAH -->
+                        <div class="jenjang-subheader">BIAYA MASUK KULIAH</div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG PANGKAL</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="kuliahPangkalNow"
+                                    class="form-control form-input-custom text-end currency-input" value="45.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG SEMESTER PERTAMA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="kuliahSemester1Now"
+                                    class="form-control form-input-custom text-end currency-input" value="15.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small ps-3">UANG SKS</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="kuliahBiayaPerSksNow"
+                                    class="form-control form-input-custom text-end currency-input" value="250.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small ps-3">JUMLAH SKS</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix"></span>
+                                <input type="number" id="kuliahJumlahSksNow"
+                                    class="form-control form-input-custom text-end" value="20" min="0" max="40"
+                                    oninput="hitungSemua()">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG SKS SEMESTER PERTAMA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahTotalSks1Now">0</span></div>
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">BIAYA LAINNYA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="kuliahLainnyaNow"
+                                    class="form-control form-input-custom text-end currency-input" value="5.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 px-0">TOTAL KEBUTUHAN</div>
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subKuliahNow">0</span>
+                            </div>
+                        </div>
+
+                        <!-- BIAYA MASUK SMA -->
+                        <div class="jenjang-subheader">BIAYA MASUK SMA</div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG PANGKAL</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="smaPangkalNow"
+                                    class="form-control form-input-custom text-end currency-input" value="25.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">BIAYA LAINNYA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="smaLainnyaNow"
+                                    class="form-control form-input-custom text-end currency-input" value="5.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 px-0">TOTAL KEBUTUHAN</div>
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subSmaNow">0</span>
+                            </div>
+                        </div>
+
+                        <!-- BIAYA MASUK SMP -->
+                        <div class="jenjang-subheader">BIAYA MASUK SMP</div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG PANGKAL</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="smpPangkalNow"
+                                    class="form-control form-input-custom text-end currency-input" value="20.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">BIAYA LAINNYA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="smpLainnyaNow"
+                                    class="form-control form-input-custom text-end currency-input" value="4.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 px-0">TOTAL KEBUTUHAN</div>
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subSmpNow">0</span>
+                            </div>
+                        </div>
+
+                        <!-- BIAYA MASUK SD -->
+                        <div class="jenjang-subheader">BIAYA MASUK SD</div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG PANGKAL</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="sdPangkalNow"
+                                    class="form-control form-input-custom text-end currency-input" value="18.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">BIAYA LAINNYA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="sdLainnyaNow"
+                                    class="form-control form-input-custom text-end currency-input" value="3.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 px-0">TOTAL KEBUTUHAN</div>
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subSdNow">0</span>
+                            </div>
+                        </div>
+
+                        <!-- BIAYA MASUK TK -->
+                        <div class="jenjang-subheader">BIAYA MASUK TK</div>
+                        <div class="row row-item">
+                            <div class="col-6 fw-semibold small">UANG PANGKAL</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="tkPangkalNow"
+                                    class="form-control form-input-custom text-end currency-input" value="12.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row row-item mb-2">
+                            <div class="col-6 fw-semibold small">BIAYA LAINNYA</div>
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <input type="text" id="tkLainnyaNow"
+                                    class="form-control form-input-custom text-end currency-input" value="2.000.000"
+                                    oninput="formatAndCalculate(this)">
+                            </div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 px-0">TOTAL KEBUTUHAN</div>
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subTkNow">0</span>
+                            </div>
+                        </div>
+
+                        <div class="row total-bar-orange mt-2 py-3 h6 mb-0 mx-0">
+                            <div class="col-lg-6 fw-bold px-0">TOTAL KEBUTUHAN ANAK</div>
+                            <div class="col-lg-6 d-flex align-items-center px-0">
+                                <div class="rp-prefix text-white">RP</div>
+                                <div class="ms-auto" id="totalPddNow">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Biaya Setelah Gap Usia -->
+                    <div class="col-lg-6">
+                        <div class="section-header-orange mb-2">
+                            <span class="h5"><b>BIAYA PENDIDIKAN SETELAH
+                                    <span class="gap-usia-label">18</span> TAHUN </b></span>
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                            <div style="width: 110px;">
+                                <input type="number" id="inflasi" class="form-control form-input-custom text-end py-1"
+                                    value="10" step="0.5" min="0" max="50" oninput="hitungSemua()">
+                            </div>
+                            <span class="fw-bold">% INFLASI SETIAP TAHUN</span>
+                        </div>
+
+                        <!-- BIAYA MASUK KULIAH (FUTURE) -->
+                        <div class="jenjang-subheader">BIAYA MASUK KULIAH</div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahPangkalFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG PANGKAL</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahSemester1Future">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG SEMESTER PERTAMA</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahBiayaPerSksFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end pe-3">UANG SKS</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix"></span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahJumlahSksFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end pe-3">JUMLAH SKS</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahTotalSks1Future">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG SKS SEMESTER PERTAMA</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="kuliahLainnyaFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">BIAYA LAINNYA</div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subKuliahFuture">0</span>
+                            </div>
+                            <div class="col-6 text-end px-0">TOTAL KEBUTUHAN</div>
+                        </div>
+
+                        <!-- BIAYA MASUK SMA (FUTURE) -->
+                        <div class="jenjang-subheader">BIAYA MASUK SMA</div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="smaPangkalFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG PANGKAL</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="smaLainnyaFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">BIAYA LAINNYA</div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subSmaFuture">0</span>
+                            </div>
+                            <div class="col-6 text-end px-0">TOTAL KEBUTUHAN</div>
+                        </div>
+
+                        <!-- BIAYA MASUK SMP (FUTURE) -->
+                        <div class="jenjang-subheader">BIAYA MASUK SMP</div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="smpPangkalFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG PANGKAL</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="smpLainnyaFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">BIAYA LAINNYA</div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subSmpFuture">0</span>
+                            </div>
+                            <div class="col-6 text-end px-0">TOTAL KEBUTUHAN</div>
+                        </div>
+
+                        <!-- BIAYA MASUK SD (FUTURE) -->
+                        <div class="jenjang-subheader">BIAYA MASUK SD</div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="sdPangkalFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG PANGKAL</div>
+                        </div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="sdLainnyaFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">BIAYA LAINNYA</div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subSdFuture">0</span>
+                            </div>
+                            <div class="col-6 text-end px-0">TOTAL KEBUTUHAN</div>
+                        </div>
+
+                        <!-- BIAYA MASUK TK (FUTURE) -->
+                        <div class="jenjang-subheader">BIAYA MASUK TK</div>
+                        <div class="row row-item">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="tkPangkalFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">UANG PANGKAL</div>
+                        </div>
+                        <div class="row row-item mb-2">
+                            <div class="col-6 d-flex align-items-center">
+                                <span class="rp-prefix">RP</span>
+                                <div class="form-control border-1 output-box-navy w-100 justify-content-end"><span
+                                        id="tkLainnyaFuture">0</span></div>
+                            </div>
+                            <div class="col-6 fw-semibold small text-end">BIAYA LAINNYA</div>
+                        </div>
+                        <div class="row subtotal-bar mx-0">
+                            <div class="col-6 d-flex align-items-center px-0">
+                                <span class="rp-prefix text-white">RP</span>
+                                <span class="ms-auto" id="subTkFuture">0</span>
+                            </div>
+                            <div class="col-6 text-end px-0">TOTAL KEBUTUHAN</div>
+                        </div>
+
+                        <div class="row total-bar-orange mt-2 py-3 h6 mb-0 mx-0">
+                            <div class="col-lg-6 d-flex align-items-center px-0">
+                                <div class="rp-prefix text-white">RP</div>
+                                <div class="ms-auto" id="totalPddFuture">0</div>
+                            </div>
+                            <div class="col-lg-6 fw-bold text-end px-0">TOTAL KEBUTUHAN ANAK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 2: SOLUSI KEBUTUHAN -->
+                <div class="mb-2">
+                    <div class="section-header mb-3 banner-navy fs-4">SOLUSI KEBUTUHAN</div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Kiri: 100% Kebutuhan Biaya Pendidikan Anak -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>100% KEBUTUHAN</b></span></div>
+                            <div class="text-center fw-bold text-muted py-1 small"
+                                style="color: var(--navy-primary);margin-bottom: 18px;">
+                                BIAYA PENDIDIKAN ANAK
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center gap-2">
+                                    <span class="usia-pill" id="usiaLeftKuliah" title="Usia Anak Saat Pencairan">18</span>
+                                    <span class="fw-semibold small">KEBUTUHAN MASUK KULIAH</span>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Kuliah">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center gap-2">
+                                    <span class="usia-pill" id="usiaLeftSma" title="Usia Anak Saat Pencairan">15</span>
+                                    <span class="fw-semibold small">KEBUTUHAN MASUK SMA</span>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Sma">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center gap-2">
+                                    <span class="usia-pill" id="usiaLeftSmp" title="Usia Anak Saat Pencairan">12</span>
+                                    <span class="fw-semibold small">KEBUTUHAN MASUK SMP</span>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Smp">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center gap-2">
+                                    <span class="usia-pill" id="usiaLeftSd" title="Usia Anak Saat Pencairan">6</span>
+                                    <span class="fw-semibold small">KEBUTUHAN MASUK SD</span>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Sd">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item mb-2">
+                                <div class="col-6 d-flex align-items-center gap-2">
+                                    <span class="usia-pill" id="usiaLeftTk" title="Usia Anak Saat Pencairan">4</span>
+                                    <span class="fw-semibold small">KEBUTUHAN MASUK TK</span>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="keb100Tk">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 fw-semibold px-0">TOTAL KEBUTUHAN</div>
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="totalKeb100">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kanan: Solusi Biaya Pendidikan Anak (PRUTahapan Cemerlang) -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>SOLUSI BIAYA PENDIDIKAN ANAK</b></span></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-2 py-1">
+                                <div class="d-flex align-items-center gap-2 ms-auto">
+                                    <select id="tenorPtc" class="form-control form-control-sm form-input-custom py-1"
+                                        style="width: auto; font-size: 0.78rem;" onchange="hitungSemua()">
+                                        <option value="18" selected>DURASI TAHAPAN 18 TAHUN (160%)</option>
+                                        <option value="15">DURASI TAHAPAN 15 TAHUN (145%)</option>
+                                        <option value="12">DURASI TAHAPAN 12 TAHUN (135%)</option>
+                                        <option value="10">DURASI TAHAPAN 10 TAHUN (125%)</option>
+                                    </select>
+                                </div>
+                                <span class="fw-bold small me-auto" style="color: var(--orange-accent);">100% TERBANTU ASURANSI</span>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="solPtcKuliah">0</span></div>
+                                </div>
+                                <div class="col-6 d-flex align-items-center justify-content-end gap-2">
+                                    <span class="fw-semibold small text-end">KEBUTUHAN MASUK KULIAH<br><span class="text-muted" id="labelPctKuliah">(100%)</span></span>
+                                    <span class="usia-pill" id="usiaRightKuliah" title="Usia Anak Saat Pencairan">18</span>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="solPtcSma">0</span></div>
+                                </div>
+                                <div class="col-6 d-flex align-items-center justify-content-end gap-2">
+                                    <span class="fw-semibold small text-end">KEBUTUHAN MASUK SMA<br><span class="text-muted" id="labelPctSma">(30%)</span></span>
+                                    <span class="usia-pill" id="usiaRightSma" title="Usia Anak Saat Pencairan">15</span>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="solPtcSmp">0</span></div>
+                                </div>
+                                <div class="col-6 d-flex align-items-center justify-content-end gap-2">
+                                    <span class="fw-semibold small text-end">KEBUTUHAN MASUK SMP<br><span class="text-muted" id="labelPctSmp">(15%)</span></span>
+                                    <span class="usia-pill" id="usiaRightSmp" title="Usia Anak Saat Pencairan">12</span>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="solPtcSd">0</span></div>
+                                </div>
+                                <div class="col-6 d-flex align-items-center justify-content-end gap-2">
+                                    <span class="fw-semibold small text-end">KEBUTUHAN MASUK SD<br><span class="text-muted" id="labelPctSd">(10%)</span></span>
+                                    <span class="usia-pill" id="usiaRightSd" title="Usia Anak Saat Pencairan">6</span>
+                                </div>
+                            </div>
+
+                            <div class="row row-item mb-2">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="solPtcTk">0</span></div>
+                                </div>
+                                <div class="col-6 d-flex align-items-center justify-content-end gap-2">
+                                    <span class="fw-semibold small text-end">KEBUTUHAN MASUK TK<br><span class="text-muted" id="labelPctTk">(5%)</span></span>
+                                    <span class="usia-pill" id="usiaRightTk" title="Usia Anak Saat Pencairan">4</span>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="totalSolusiPtc100">0</div>
+                                </div>
+                                <div class="col-lg-6 fw-semibold text-end px-0">SOLUSI KEBUTUHAN</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border py-2 px-3 small mb-4" id="infoJadwalPtc"
+                        style="color: var(--navy-dark);">
+                        <strong>Acuan PRUTahapan Cemerlang:</strong> Target Dana Acuan (100%): Rp0
+                    </div>
+                </div>
+
+                <!-- BAGIAN 3: SOLUSI LAINNYA -->
+                <div class="mb-4">
+                    <div class="section-header mb-3 banner-navy fs-4">SOLUSI LAINNYA</div>
+                    <div class="manfaat-card">
+                        <div class="mb-3">
+                            <div class="fw-bold mb-1" style="color: var(--navy-primary);">
+                                <span class="manfaat-number">1</span> MANFAAT DANA TAHAPAN
+                            </div>
+                            <ul class="manfaat-list small">
+                                <li><strong>Ekstra Alokasi Nilai Tunai (Jika ada)</strong><br>
+                                    Tambahan nilai tunai yang diberikan pada akhir masa kepesertaan untuk menunjang
+                                    pembayaran Manfaat Dana Tahapan akhir, selama polis tetap aktif dan kontribusi
+                                    dibayarkan sesuai ketentuan.</li>
+                                <li><strong>Bagi Hasil Investasi &amp; Surplus Underwriting (Jika ada)</strong><br>
+                                    Pembagian hasil pengembangan Dana Nilai Tunai setiap tahun dengan nisbah 80%
+                                    Pemegang Polis : 20% Pengelola, serta potensi pembagian Surplus Underwriting dari
+                                    Dana Tabarru' sesuai ketentuan polis.</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="fw-bold mb-1" style="color: var(--navy-primary);">
+                                <span class="manfaat-number">2</span> PERLINDUNGAN ASURANSI ATAS PESERTA YANG
+                                DIASURANSIKAN
+                            </div>
+                            <ul class="manfaat-list small">
+                                <li><strong>Meninggal Dunia:</strong> Pengelola membayarkan Santunan Asuransi sebesar
+                                    200% dari Santunan Asuransi (besaran Santunan Asuransi berkisar 20% – 100% dari
+                                    Target Dana sesuai usia masuk peserta).</li>
+                                <li><strong>Meninggal Dunia akibat Kecelakaan:</strong> Tambahan santunan sebesar 200%
+                                    dari Santunan Asuransi (total menjadi 400% Santunan Asuransi, maksimal Rp7 miliar
+                                    per peserta).</li>
+                                <li><strong>Cacat Total dan Tetap:</strong> Santunan sebesar 200% dari Santunan Asuransi
+                                    (maksimal Rp2 miliar per peserta; bersifat accelerated atau mengurangi manfaat
+                                    santunan meninggal dunia).</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="fw-bold mb-1" style="color: var(--navy-primary);">
+                                <span class="manfaat-number">3</span> PEMBEBASAN KONTRIBUSI ATAS PESERTA YANG
+                                DIASURANSIKAN
+                            </div>
+                            <ul class="manfaat-list small">
+                                <li><strong>Meninggal Dunia:</strong> Pengelola menanggung/membebaskan sisa Kontribusi
+                                    yang belum dibayarkan dan Manfaat Dana Tahapan tetap cair 100% sesuai jadwal.</li>
+                                <li><strong>Cacat Total dan Tetap:</strong> Pengelola membebaskan sisa Kontribusi yang
+                                    belum dibayarkan dan Manfaat Dana Tahapan tetap cair 100% sesuai jadwal.</li>
+                                <li><strong>Kondisi Kritis Tahap Akhir:</strong> Pengelola membebaskan sisa Kontribusi
+                                    yang belum dibayarkan apabila terdiagnosa salah satu kondisi kritis tahap akhir
+                                    yang dijamin dan Manfaat Dana Tahapan tetap cair 100% sesuai jadwal (<strong>khusus
+                                        untuk Plan MAX</strong>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN 4: SIMULASI SOLUSI KEBUTUHAN -->
+                <div class="mb-2">
+                    <div class="section-header mb-3 banner-navy fs-4">SIMULASI SOLUSI KEBUTUHAN</div>
+                    <div class="row g-4">
+                        <!-- Kiri: Skenario 100% Terbantu Asuransi -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>SOLUSI BIAYA PENDIDIKAN ANAK</b></span></div>
+                            <div class="text-center fw-bold small py-2"
+                                style="color: var(--navy-primary); margin-bottom: 12.5px;">
+                                100% TERBANTU ASURANSI
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN MASUK KULIAH</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="sim100Kuliah">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN MASUK SMA</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="sim100Sma">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN MASUK SMP</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="sim100Smp">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN MASUK SD</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="sim100Sd">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 fw-semibold small">KEBUTUHAN MASUK TK</div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="sim100Tk">0</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 fw-semibold px-0">SOLUSI KEBUTUHAN</div>
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="sim100TotalSolusi">0</div>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6">
+                                    <select class="form-control form-control-sm p-0 fw-bold w-100 border-0"
+                                        style="color: var(--navy-primary);" id="jenisKontribusi100"
+                                        onchange="return hitungSemua()">
+                                        <option value="Tahun">KONTRIBUSI PER TAHUN</option>
+                                        <option value="Bulan">KONTRIBUSI PER BULAN</option>
+                                    </select>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <input type="text" id="kontribusi100"
+                                        class="form-control form-input-custom text-end currency-input" placeholder="0"
+                                        oninput="formatAndCalculate(this)">
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6">
+                                    <div class="form-control-sm p-0 fw-bold small w-100 border-0"
+                                        style="color: var(--navy-primary);">
+                                        PERIODE KONTRIBUSI (TAHUN)
+                                    </div>
+                                </div>
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix"></span>
+                                    <input type="number" id="periodeKontribusi100"
+                                        class="form-control form-input-custom text-end" value="5" min="1" max="25"
+                                        oninput="hitungSemua()">
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 fw-semibold px-0">TOTAL KONTRIBUSI</div>
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="simTotalKontribusi100">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kanan: Skenario Custom % Terbantu Asuransi -->
+                        <div class="col-lg-6">
+                            <div class="section-header mb-1"><span class="h6"><b>SOLUSI BIAYA PENDIDIKAN ANAK</b></span></div>
+                            <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 mb-2 py-1">
+                                <div style="width: 85px;">
+                                    <input type="number" id="persenTerbantu"
+                                        class="form-control form-control-sm form-input-custom text-end py-1" value="70" min="0"
+                                        max="100" oninput="hitungSemua()">
+                                </div>
+                                <span class="fw-bold small" style="color: var(--navy-primary);">% TERBANTU
+                                    ASURANSI</span>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="simCustomKuliah">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">KEBUTUHAN MASUK KULIAH</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="simCustomSma">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">KEBUTUHAN MASUK SMA</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="simCustomSmp">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">KEBUTUHAN MASUK SMP</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="simCustomSd">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">KEBUTUHAN MASUK SD</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <div class="output-box-navy w-100 justify-content-end"><span
+                                            id="simCustomTk">0</span></div>
+                                </div>
+                                <div class="col-6 fw-semibold small text-end">KEBUTUHAN MASUK TK</div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="simCustomTotalSolusi">0</div>
+                                </div>
+                                <div class="col-lg-6 fw-semibold text-end px-0">SOLUSI KEBUTUHAN</div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix">RP</span>
+                                    <input type="text" id="kontribusiCustom"
+                                        class="form-control form-input-custom text-end currency-input" placeholder="0"
+                                        oninput="formatAndCalculate(this)">
+                                </div>
+                                <div class="col-6">
+                                    <select class="form-control form-control-sm p-0 fw-bold w-100 border-0 text-end"
+                                        style="color: var(--navy-primary);" id="jenisKontribusiCustom"
+                                        onchange="return hitungSemua()">
+                                        <option value="Tahun">KONTRIBUSI PER TAHUN</option>
+                                        <option value="Bulan">KONTRIBUSI PER BULAN</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row row-item">
+                                <div class="col-6 d-flex align-items-center">
+                                    <span class="rp-prefix"></span>
+                                    <input type="number" id="periodeKontribusiCustom"
+                                        class="form-control form-input-custom text-end" value="5" min="1" max="25"
+                                        oninput="hitungSemua()">
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-control-sm p-0 fw-bold small w-100 border-0 text-end"
+                                        style="color: var(--navy-primary);">
+                                        PERIODE KONTRIBUSI (TAHUN)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row total-bar mt-2 py-3 h5 mx-0">
+                                <div class="col-lg-6 d-flex align-items-center px-0">
+                                    <div class="rp-prefix text-white">RP</div>
+                                    <div class="ms-auto" id="simTotalKontribusiCustom">0</div>
+                                </div>
+                                <div class="col-lg-6 fw-semibold text-end px-0">TOTAL KONTRIBUSI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER BANNER -->
+            <div class="banner-navy fs-5">
+                PILIHAN TERBAIKMU SECERAH MASA DEPAN ANAKMU
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatRupiah(angka) {
+            if (isNaN(angka) || angka === null) return "0";
+            return Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function parseRupiah(str) {
+            if (!str) return 0;
+            const cleaned = str.toString().replace(/\./g, '').replace(/[^0-9]/g, '');
+            return parseInt(cleaned, 10) || 0;
+        }
+
+        function ceil10000(angka) {
+            if (!angka || angka <= 0) return 0;
+            return Math.ceil(angka / 10000) * 10000;
+        }
+
+        function formatAndCalculate(inputElement) {
+            const rawVal = parseRupiah(inputElement.value);
+            inputElement.value = rawVal === 0 && inputElement.value === "" ? "" : formatRupiah(rawVal);
+            hitungSemua();
+        }
+
+        function hitungUsiaOtomatis() {
+            const tglLahirVal = document.getElementById('tglLahir').value;
+            if (!tglLahirVal) return;
+
+            const birthDate = new Date(tglLahirVal);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('usiaAnak').value = Math.max(0, age);
+            hitungSemua();
+        }
+
+        const PTC_CONFIG = {
+            18: {
+                totalPct: 160,
+                jadwal: [
+                    { tahun: 4, pct: 5, jenjang: 'tk' },
+                    { tahun: 6, pct: 10, jenjang: 'sd' },
+                    { tahun: 12, pct: 15, jenjang: 'smp' },
+                    { tahun: 15, pct: 30, jenjang: 'sma' },
+                    { tahun: 18, pct: 100, jenjang: 'kuliah' }
+                ],
+                ringkasan: "Akhir Thn ke-4 (5% - TK), Thn ke-6 (10% - SD), Thn ke-12 (15% - SMP), Thn ke-15 (30% - SMA), Thn ke-18 (100% - Perguruan Tinggi)"
+            },
+            15: {
+                totalPct: 145,
+                jadwal: [
+                    { tahun: 3, pct: 5, jenjang: 'sd' },
+                    { tahun: 9, pct: 10, jenjang: 'smp' },
+                    { tahun: 12, pct: 30, jenjang: 'sma' },
+                    { tahun: 15, pct: 100, jenjang: 'kuliah' }
+                ],
+                ringkasan: "Thn ke-3 (5%), Thn ke-9 (10%), Thn ke-12 (30%), Thn ke-15 (100%)"
+            },
+            12: {
+                totalPct: 135,
+                jadwal: [
+                    { tahun: 6, pct: 10, jenjang: 'smp' },
+                    { tahun: 9, pct: 25, jenjang: 'sma' },
+                    { tahun: 12, pct: 100, jenjang: 'kuliah' }
+                ],
+                ringkasan: "Thn ke-6 (10%), Thn ke-9 (25%), Thn ke-12 (100%)"
+            },
+            10: {
+                totalPct: 125,
+                jadwal: [
+                    { tahun: 7, pct: 25, jenjang: 'sma' },
+                    { tahun: 10, pct: 100, jenjang: 'kuliah' }
+                ],
+                ringkasan: "Thn ke-7 (25%), Thn ke-10 (100%)"
+            }
+        };
+
+        function hitungSemua() {
+            const usiaAnak = Math.max(0, parseInt(document.getElementById('usiaAnak').value) || 0);
+            const usiaKuliah = Math.max(usiaAnak, parseInt(document.getElementById('usiaKuliah').value) || 18);
+            const gapKuliah = Math.max(0, usiaKuliah - usiaAnak);
+
+            const tenorKey = parseInt(document.getElementById('tenorPtc').value) || 18;
+            const cfg = PTC_CONFIG[tenorKey] || PTC_CONFIG[18];
+
+            // Gap tahun masuk tiap jenjang (acuan standar: TK usia 4, SD usia 6, SMP usia 12, SMA usia 15, Kuliah usiaMasukKuliah)
+            const deltaSma = Math.max(0, gapKuliah - 3);
+            const deltaSmp = Math.max(0, gapKuliah - 6);
+            const deltaSd = Math.max(0, gapKuliah - 12);
+            const deltaTk = Math.max(0, gapKuliah - 14);
+
+            // Usia anak pada kolom kiri (100% Kebutuhan Biaya Pendidikan Anak)
+            const usiaLeftKuliah = usiaKuliah;
+            const usiaLeftSma = Math.max(usiaAnak, usiaKuliah - 3);
+            const usiaLeftSmp = Math.max(usiaAnak, usiaKuliah - 6);
+            const usiaLeftSd = Math.max(usiaAnak, usiaKuliah - 12);
+            const usiaLeftTk = Math.max(usiaAnak, usiaKuliah - 14);
+
+            document.querySelectorAll('.gap-usia-label').forEach(el => el.textContent = gapKuliah);
+
+            document.getElementById('usiaLeftKuliah').textContent = usiaLeftKuliah;
+            document.getElementById('usiaLeftSma').textContent = usiaLeftSma;
+            document.getElementById('usiaLeftSmp').textContent = usiaLeftSmp;
+            document.getElementById('usiaLeftSd').textContent = usiaLeftSd;
+            document.getElementById('usiaLeftTk').textContent = usiaLeftTk;
+
+            // Usia solusi pembayaran sesuai dengan tahun rilis (usia = usia anak + tahun rilis tenor)
+            const tahunRilisJenjang = {
+                tk: null,
+                sd: null,
+                smp: null,
+                sma: null,
+                kuliah: tenorKey
+            };
+
+            cfg.jadwal.forEach(item => {
+                if (item.jenjang === 'tk') tahunRilisJenjang.tk = item.tahun;
+                else if (item.jenjang === 'sd') tahunRilisJenjang.sd = item.tahun;
+                else if (item.jenjang === 'smp') tahunRilisJenjang.smp = item.tahun;
+                else if (item.jenjang === 'sma') tahunRilisJenjang.sma = item.tahun;
+                else if (item.jenjang === 'kuliah') tahunRilisJenjang.kuliah = item.tahun;
+                else if (item.jenjang === 'sd_smp') {
+                    tahunRilisJenjang.sd = item.tahun;
+                    tahunRilisJenjang.smp = item.tahun;
+                } else if (item.jenjang === 'sma_kuliah') {
+                    if (item.pct === 100) {
+                        tahunRilisJenjang.kuliah = item.tahun;
+                    } else {
+                        tahunRilisJenjang.sma = item.tahun;
+                    }
+                }
+            });
+
+            document.getElementById('usiaRightKuliah').textContent = tahunRilisJenjang.kuliah !== null ? (usiaAnak + tahunRilisJenjang.kuliah) : "-";
+            document.getElementById('usiaRightSma').textContent = tahunRilisJenjang.sma !== null ? (usiaAnak + tahunRilisJenjang.sma) : "-";
+            document.getElementById('usiaRightSmp').textContent = tahunRilisJenjang.smp !== null ? (usiaAnak + tahunRilisJenjang.smp) : "-";
+            document.getElementById('usiaRightSd').textContent = tahunRilisJenjang.sd !== null ? (usiaAnak + tahunRilisJenjang.sd) : "-";
+            document.getElementById('usiaRightTk').textContent = tahunRilisJenjang.tk !== null ? (usiaAnak + tahunRilisJenjang.tk) : "-";
+
+            // 1. Biaya Hari Ini
+            const kuliahPangkalNow = parseRupiah(document.getElementById('kuliahPangkalNow').value);
+            const kuliahSemester1Now = parseRupiah(document.getElementById('kuliahSemester1Now').value);
+            const kuliahBiayaPerSksNow = parseRupiah(document.getElementById('kuliahBiayaPerSksNow').value);
+            const kuliahJumlahSksNow = parseInt(document.getElementById('kuliahJumlahSksNow').value) || 0;
+            const kuliahTotalSks1Now = kuliahBiayaPerSksNow * kuliahJumlahSksNow;
+            const kuliahLainnyaNow = parseRupiah(document.getElementById('kuliahLainnyaNow').value);
+            const subKuliahNow = kuliahPangkalNow + kuliahSemester1Now + kuliahTotalSks1Now + kuliahLainnyaNow;
+
+            const smaPangkalNow = parseRupiah(document.getElementById('smaPangkalNow').value);
+            const smaLainnyaNow = parseRupiah(document.getElementById('smaLainnyaNow').value);
+            const subSmaNow = smaPangkalNow + smaLainnyaNow;
+
+            const smpPangkalNow = parseRupiah(document.getElementById('smpPangkalNow').value);
+            const smpLainnyaNow = parseRupiah(document.getElementById('smpLainnyaNow').value);
+            const subSmpNow = smpPangkalNow + smpLainnyaNow;
+
+            const sdPangkalNow = parseRupiah(document.getElementById('sdPangkalNow').value);
+            const sdLainnyaNow = parseRupiah(document.getElementById('sdLainnyaNow').value);
+            const subSdNow = sdPangkalNow + sdLainnyaNow;
+
+            const tkPangkalNow = parseRupiah(document.getElementById('tkPangkalNow').value);
+            const tkLainnyaNow = parseRupiah(document.getElementById('tkLainnyaNow').value);
+            const subTkNow = tkPangkalNow + tkLainnyaNow;
+
+            const totalPddNow = subKuliahNow + subSmaNow + subSmpNow + subSdNow + subTkNow;
+
+            document.getElementById('kuliahTotalSks1Now').textContent = formatRupiah(kuliahTotalSks1Now);
+            document.getElementById('subKuliahNow').textContent = formatRupiah(subKuliahNow);
+            document.getElementById('subSmaNow').textContent = formatRupiah(subSmaNow);
+            document.getElementById('subSmpNow').textContent = formatRupiah(subSmpNow);
+            document.getElementById('subSdNow').textContent = formatRupiah(subSdNow);
+            document.getElementById('subTkNow').textContent = formatRupiah(subTkNow);
+            document.getElementById('totalPddNow').textContent = formatRupiah(totalPddNow);
+
+            // 2. Biaya Setelah Gap Usia
+            const r = (parseFloat(document.getElementById('inflasi').value) || 0) / 100;
+            const infKuliah = Math.pow(1 + r, gapKuliah);
+            const infSma = Math.pow(1 + r, deltaSma);
+            const infSmp = Math.pow(1 + r, deltaSmp);
+            const infSd = Math.pow(1 + r, deltaSd);
+            const infTk = Math.pow(1 + r, deltaTk);
+
+            const kuliahPangkalFuture = kuliahPangkalNow * infKuliah;
+            const kuliahSemester1Future = kuliahSemester1Now * infKuliah;
+            const kuliahBiayaPerSksFuture = kuliahBiayaPerSksNow * infKuliah;
+            const kuliahTotalSks1Future = kuliahTotalSks1Now * infKuliah;
+            const kuliahLainnyaFuture = kuliahLainnyaNow * infKuliah;
+            const subKuliahFuture = kuliahPangkalFuture + kuliahSemester1Future + kuliahTotalSks1Future + kuliahLainnyaFuture;
+
+            const smaPangkalFuture = smaPangkalNow * infSma;
+            const smaLainnyaFuture = smaLainnyaNow * infSma;
+            const subSmaFuture = smaPangkalFuture + smaLainnyaFuture;
+
+            const smpPangkalFuture = smpPangkalNow * infSmp;
+            const smpLainnyaFuture = smpLainnyaNow * infSmp;
+            const subSmpFuture = smpPangkalFuture + smpLainnyaFuture;
+
+            const sdPangkalFuture = sdPangkalNow * infSd;
+            const sdLainnyaFuture = sdLainnyaNow * infSd;
+            const subSdFuture = sdPangkalFuture + sdLainnyaFuture;
+
+            const tkPangkalFuture = tkPangkalNow * infTk;
+            const tkLainnyaFuture = tkLainnyaNow * infTk;
+            const subTkFuture = tkPangkalFuture + tkLainnyaFuture;
+
+            const totalPddFuture = subKuliahFuture + subSmaFuture + subSmpFuture + subSdFuture + subTkFuture;
+
+            document.getElementById('kuliahPangkalFuture').textContent = formatRupiah(kuliahPangkalFuture);
+            document.getElementById('kuliahSemester1Future').textContent = formatRupiah(kuliahSemester1Future);
+            document.getElementById('kuliahTotalSks1Future').textContent = formatRupiah(kuliahTotalSks1Future);
+            document.getElementById('kuliahBiayaPerSksFuture').textContent = formatRupiah(kuliahBiayaPerSksFuture);
+            document.getElementById('kuliahJumlahSksFuture').textContent = kuliahJumlahSksNow;
+            document.getElementById('kuliahLainnyaFuture').textContent = formatRupiah(kuliahLainnyaFuture);
+            document.getElementById('subKuliahFuture').textContent = formatRupiah(subKuliahFuture);
+
+            document.getElementById('smaPangkalFuture').textContent = formatRupiah(smaPangkalFuture);
+            document.getElementById('smaLainnyaFuture').textContent = formatRupiah(smaLainnyaFuture);
+            document.getElementById('subSmaFuture').textContent = formatRupiah(subSmaFuture);
+
+            document.getElementById('smpPangkalFuture').textContent = formatRupiah(smpPangkalFuture);
+            document.getElementById('smpLainnyaFuture').textContent = formatRupiah(smpLainnyaFuture);
+            document.getElementById('subSmpFuture').textContent = formatRupiah(subSmpFuture);
+
+            document.getElementById('sdPangkalFuture').textContent = formatRupiah(sdPangkalFuture);
+            document.getElementById('sdLainnyaFuture').textContent = formatRupiah(sdLainnyaFuture);
+            document.getElementById('subSdFuture').textContent = formatRupiah(subSdFuture);
+
+            document.getElementById('tkPangkalFuture').textContent = formatRupiah(tkPangkalFuture);
+            document.getElementById('tkLainnyaFuture').textContent = formatRupiah(tkLainnyaFuture);
+            document.getElementById('subTkFuture').textContent = formatRupiah(subTkFuture);
+
+            document.getElementById('totalPddFuture').textContent = formatRupiah(totalPddFuture);
+
+            // 3. 100% Kebutuhan Biaya Pendidikan Anak
+            document.getElementById('keb100Kuliah').textContent = formatRupiah(subKuliahFuture);
+            document.getElementById('keb100Sma').textContent = formatRupiah(subSmaFuture);
+            document.getElementById('keb100Smp').textContent = formatRupiah(subSmpFuture);
+            document.getElementById('keb100Sd').textContent = formatRupiah(subSdFuture);
+            document.getElementById('keb100Tk').textContent = formatRupiah(subTkFuture);
+            document.getElementById('totalKeb100').textContent = formatRupiah(totalPddFuture);
+
+            // 4. Solusi Biaya Pendidikan Anak (PRUTahapan Cemerlang & Gap Usia Anak)
+            const kebPerJenjang = {
+                kuliah: subKuliahFuture,
+                sma: subSmaFuture,
+                smp: subSmpFuture,
+                sd: subSdFuture,
+                tk: subTkFuture
+            };
+
+            const gapPerJenjang = {
+                kuliah: gapKuliah,
+                sma: deltaSma,
+                smp: deltaSmp,
+                sd: deltaSd,
+                tk: deltaTk
+            };
+
+            let targetDana = ceil10000(subKuliahFuture);
+
+            cfg.jadwal.forEach(item => {
+                if (item.pct < 100) {
+                    let kebTerkait = 0;
+                    let gapTerkait = item.tahun;
+                    if (item.jenjang === 'tk') { kebTerkait = kebPerJenjang.tk; gapTerkait = gapPerJenjang.tk; }
+                    else if (item.jenjang === 'sd') { kebTerkait = kebPerJenjang.sd; gapTerkait = gapPerJenjang.sd; }
+                    else if (item.jenjang === 'smp') { kebTerkait = kebPerJenjang.smp; gapTerkait = gapPerJenjang.smp; }
+                    else if (item.jenjang === 'sma') { kebTerkait = kebPerJenjang.sma; gapTerkait = gapPerJenjang.sma; }
+                    else if (item.jenjang === 'sd_smp') { kebTerkait = kebPerJenjang.sd + kebPerJenjang.smp; gapTerkait = Math.min(gapPerJenjang.sd, gapPerJenjang.smp); }
+                    else if (item.jenjang === 'sma_kuliah') { kebTerkait = kebPerJenjang.sma + kebPerJenjang.kuliah; gapTerkait = Math.min(gapPerJenjang.sma, gapPerJenjang.kuliah); }
+
+                    if (kebTerkait > 0 && Math.abs(gapTerkait - item.tahun) <= 2) {
+                        const neededTD = ceil10000(kebTerkait / (item.pct / 100));
+                        if (neededTD > targetDana) {
+                            targetDana = neededTD;
+                        }
+                    }
+                }
+            });
+
+            let solKuliah = 0, solSma = 0, solSmp = 0, solSd = 0, solTk = 0;
+            let pctKuliah = 0, pctSma = 0, pctSmp = 0, pctSd = 0, pctTk = 0;
+
+            cfg.jadwal.forEach(item => {
+                const nominalCair = targetDana * (item.pct / 100);
+                if (item.jenjang === 'tk') {
+                    solTk += nominalCair;
+                    pctTk += item.pct;
+                } else if (item.jenjang === 'sd') {
+                    solSd += nominalCair;
+                    pctSd += item.pct;
+                } else if (item.jenjang === 'smp') {
+                    solSmp += nominalCair;
+                    pctSmp += item.pct;
+                } else if (item.jenjang === 'sma') {
+                    solSma += nominalCair;
+                    pctSma += item.pct;
+                } else if (item.jenjang === 'kuliah') {
+                    solKuliah += nominalCair;
+                    pctKuliah += item.pct;
+                } else if (item.jenjang === 'sd_smp') {
+                    solSd += nominalCair * 0.5;
+                    solSmp += nominalCair * 0.5;
+                    pctSd += item.pct / 2;
+                    pctSmp += item.pct / 2;
+                } else if (item.jenjang === 'sma_kuliah') {
+                    if (item.pct === 100) {
+                        solKuliah += nominalCair;
+                        pctKuliah += item.pct;
+                    } else {
+                        solSma += nominalCair * 0.5;
+                        solKuliah += nominalCair * 0.5;
+                        pctSma += item.pct / 2;
+                        pctKuliah += item.pct / 2;
+                    }
+                }
+            });
+
+            const totalSolusiPtc100 = solKuliah + solSma + solSmp + solSd + solTk;
+
+            document.getElementById('labelPctKuliah').textContent = `(${pctKuliah}%)`;
+            document.getElementById('labelPctSma').textContent = `(${pctSma}%)`;
+            document.getElementById('labelPctSmp').textContent = `(${pctSmp}%)`;
+            document.getElementById('labelPctSd').textContent = `(${pctSd}%)`;
+            document.getElementById('labelPctTk').textContent = `(${pctTk}%)`;
+
+            document.getElementById('solPtcKuliah').textContent = formatRupiah(solKuliah);
+            document.getElementById('solPtcSma').textContent = formatRupiah(solSma);
+            document.getElementById('solPtcSmp').textContent = formatRupiah(solSmp);
+            document.getElementById('solPtcSd').textContent = formatRupiah(solSd);
+            document.getElementById('solPtcTk').textContent = formatRupiah(solTk);
+            document.getElementById('totalSolusiPtc100').textContent = formatRupiah(totalSolusiPtc100);
+
+            document.getElementById('infoJadwalPtc').innerHTML =
+                `<strong>Acuan PRUTahapan Cemerlang (${tenorKey} Tahun — Total ${cfg.totalPct}% Target Dana):</strong> Target Dana Acuan (100%) = <b>Rp${formatRupiah(targetDana)}</b> | Gap Usia Masuk Kuliah = <b>${gapKuliah} tahun</b> | Jadwal Pencairan: ${cfg.ringkasan}.`;
+
+            // 5. Simulasi Kiri (100% Terbantu Asuransi)
+            document.getElementById('sim100Kuliah').textContent = formatRupiah(solKuliah);
+            document.getElementById('sim100Sma').textContent = formatRupiah(solSma);
+            document.getElementById('sim100Smp').textContent = formatRupiah(solSmp);
+            document.getElementById('sim100Sd').textContent = formatRupiah(solSd);
+            document.getElementById('sim100Tk').textContent = formatRupiah(solTk);
+            document.getElementById('sim100TotalSolusi').textContent = formatRupiah(totalSolusiPtc100);
+
+            const kontribusi100 = parseRupiah(document.getElementById('kontribusi100').value);
+            const jenisKontribusi100 = document.getElementById('jenisKontribusi100').value;
+            const pengali100 = jenisKontribusi100 === "Bulan" ? 12 : 1;
+            const periodeKontribusi100 = parseInt(document.getElementById('periodeKontribusi100').value) || 0;
+            const simTotalKontribusi100 = kontribusi100 * pengali100 * periodeKontribusi100;
+            document.getElementById('simTotalKontribusi100').textContent = formatRupiah(simTotalKontribusi100);
+
+            // 6. Simulasi Kanan (Custom % Terbantu Asuransi)
+            const rasio = Math.max(0, Math.min(100, parseFloat(document.getElementById('persenTerbantu').value) || 0)) / 100;
+            const simCustomKuliah = solKuliah * rasio;
+            const simCustomSma = solSma * rasio;
+            const simCustomSmp = solSmp * rasio;
+            const simCustomSd = solSd * rasio;
+            const simCustomTk = solTk * rasio;
+            const simCustomTotalSolusi = totalSolusiPtc100 * rasio;
+
+            document.getElementById('simCustomKuliah').textContent = formatRupiah(simCustomKuliah);
+            document.getElementById('simCustomSma').textContent = formatRupiah(simCustomSma);
+            document.getElementById('simCustomSmp').textContent = formatRupiah(simCustomSmp);
+            document.getElementById('simCustomSd').textContent = formatRupiah(simCustomSd);
+            document.getElementById('simCustomTk').textContent = formatRupiah(simCustomTk);
+            document.getElementById('simCustomTotalSolusi').textContent = formatRupiah(simCustomTotalSolusi);
+
+            const kontribusiCustom = parseRupiah(document.getElementById('kontribusiCustom').value);
+            const jenisKontribusiCustom = document.getElementById('jenisKontribusiCustom').value;
+            const pengaliCustom = jenisKontribusiCustom === "Bulan" ? 12 : 1;
+            const periodeKontribusiCustom = parseInt(document.getElementById('periodeKontribusiCustom').value) || 0;
+            const simTotalKontribusiCustom = kontribusiCustom * pengaliCustom * periodeKontribusiCustom;
+            document.getElementById('simTotalKontribusiCustom').textContent = formatRupiah(simTotalKontribusiCustom);
+        }
+
+        function resetForm() {
+            document.getElementById('namaAnak').value = "";
+            document.getElementById('tglLahir').value = "";
+            document.getElementById('usiaAnak').value = 0;
+            document.getElementById('usiaKuliah').value = 18;
+            document.getElementById('inflasi').value = 10;
+
+            document.getElementById('kuliahPangkalNow').value = "45.000.000";
+            document.getElementById('kuliahSemester1Now').value = "15.000.000";
+            document.getElementById('kuliahBiayaPerSksNow').value = "250.000";
+            document.getElementById('kuliahJumlahSksNow').value = "20";
+            document.getElementById('kuliahLainnyaNow').value = "5.000.000";
+
+            document.getElementById('smaPangkalNow').value = "25.000.000";
+            document.getElementById('smaLainnyaNow').value = "5.000.000";
+
+            document.getElementById('smpPangkalNow').value = "20.000.000";
+            document.getElementById('smpLainnyaNow').value = "4.000.000";
+
+            document.getElementById('sdPangkalNow').value = "18.000.000";
+            document.getElementById('sdLainnyaNow').value = "3.000.000";
+
+            document.getElementById('tkPangkalNow').value = "12.000.000";
+            document.getElementById('tkLainnyaNow').value = "2.000.000";
+
+            document.getElementById('tenorPtc').value = "18";
+            document.getElementById('persenTerbantu').value = "70";
+            document.getElementById('kontribusi100').value = "";
+            document.getElementById('periodeKontribusi100').value = "5";
+            document.getElementById('kontribusiCustom').value = "";
+            document.getElementById('periodeKontribusiCustom').value = "5";
+
+            hitungSemua();
+        }
+
+        window.addEventListener('DOMContentLoaded', hitungSemua);
+    </script>
+
+</body>
+
+</html>
