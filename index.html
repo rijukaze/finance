@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Solusi Kebutuhan</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy-primary: #19446c;
+            --navy-dark: #11304d;
+            --navy-hover: #1e5282;
+            --orange-accent: #eb6b24;
+            --bg-page: #eef2f6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            max-width: 1060px;
+            width: 100%;
+            margin: 28px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(25, 68, 108, 0.12);
+            overflow: hidden;
+            border: 1px solid #d1dce8;
+        }
+
+        .banner-navy {
+            background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            padding: 18px 24px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .menu-grid {
+            padding: 32px 28px;
+        }
+
+        .menu-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(180deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            border-radius: 8px;
+            min-height: 205px;
+            padding: 24px 16px;
+            box-shadow: 0 4px 12px rgba(25, 68, 108, 0.15);
+            border: 2px solid transparent;
+            transition: all 0.22s ease;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            background: linear-gradient(180deg, var(--navy-hover) 0%, var(--navy-primary) 100%);
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(25, 68, 108, 0.25);
+            border-color: #8ab4e8;
+        }
+
+        .menu-card:active {
+            transform: translateY(-1px);
+        }
+
+        .menu-icon {
+            font-size: 3.1rem;
+            line-height: 1;
+            margin-bottom: 16px;
+            color: #ffffff;
+            transition: transform 0.22s ease;
+        }
+
+        .menu-card:hover .menu-icon {
+            transform: scale(1.07);
+        }
+
+        .menu-title {
+            font-weight: 800;
+            font-size: 1rem;
+            line-height: 1.35;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .footer-handle {
+            background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            padding: 13px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container px-3 my-auto">
+        <div class="main-wrapper">
+            <!-- HEADER BANNER -->
+            <div class="banner-navy fs-4">
+                KALKULATOR SOLUSI KEBUTUHAN
+            </div>
+
+            <!-- 6 KARTU MENU UTAMA -->
+            <div class="menu-grid">
+                <div class="row g-4">
+                    <!-- 1. KEBUTUHAN KULIAH ANAK -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="page/prucerah.html" class="menu-card" title="Buka Kalkulator Kebutuhan Kuliah Anak">
+                            <i class="bi bi-mortarboard-fill menu-icon"></i>
+                            <div class="menu-title">KEBUTUHAN<br>KULIAH ANAK</div>
+                        </a>
+                    </div>
+
+                    <!-- 2. KEBUTUHAN SEKOLAH ANAK -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="page/prutahapancemerlang.html" class="menu-card" onclick="handleMenuClick(event, 'KEBUTUHAN SEKOLAH ANAK')">
+                            <i class="bi bi-backpack2-fill menu-icon"></i>
+                            <div class="menu-title">KEBUTUHAN<br>SEKOLAH ANAK</div>
+                        </a>
+                    </div>
+
+                    <!-- 3. KEBUTUHAN TARGET KEUANGAN -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="page/prutahapancemerlang2.html" class="menu-card" onclick="handleMenuClick(event, 'KEBUTUHAN TARGET KEUANGAN')">
+                            <i class="bi bi-bullseye menu-icon"></i>
+                            <div class="menu-title">KEBUTUHAN<br>TARGET KEUANGAN</div>
+                        </a>
+                    </div>
+
+                    <!-- 4. KEBUTUHAN DANA PENSIUN -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="page/prumapan.html" class="menu-card" onclick="handleMenuClick(event, 'KEBUTUHAN DANA PENSIUN')">
+                            <i class="bi bi-hourglass-split menu-icon"></i>
+                            <div class="menu-title">KEBUTUHAN<br>DANA PENSIUN</div>
+                        </a>
+                    </div>
+
+                    <!-- 5. PERLINDUNGAN KELUARGA -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="#perlindungan-keluarga" class="menu-card" onclick="handleMenuClick(event, 'PERLINDUNGAN KELUARGA')">
+                            <i class="bi bi-people-fill menu-icon"></i>
+                            <div class="menu-title">PERLINDUNGAN<br>KELUARGA</div>
+                        </a>
+                    </div>
+
+                    <!-- 6. PERLINDUNGAN SAKIT KRITIS -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="#perlindungan-sakit-kritis" class="menu-card" onclick="handleMenuClick(event, 'PERLINDUNGAN SAKIT KRITIS')">
+                            <i class="bi bi-heart-pulse-fill menu-icon"></i>
+                            <div class="menu-title">PERLINDUNGAN<br>SAKIT KRITIS</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER HANDLE -->
+            <div class="footer-handle">
+                @rijukaze
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleMenuClick(event, namaModul) {
+            const href = event.currentTarget.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                event.preventDefault();
+                alert('Modul "' + namaModul + '" belum dihubungkan ke halaman tujuan. Silakan sesuaikan atribut href pada tautan menu.');
+            }
+        }
+    </script>
+
+</body>
+
+</html>
