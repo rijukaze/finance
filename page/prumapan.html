@@ -263,7 +263,8 @@
                     <!-- Kolom Kanan: Kebutuhan Hidup Usia 55 - 75 Tahun -->
                     <div class="col-lg-6">
                         <div class="section-header mb-2">
-                            <span class="h6"><b>KEBUTUHAN HIDUP USIA <span class="text-gold">55 - 75</span> TAHUN</b></span>
+                            <span class="h6"><b>KEBUTUHAN HIDUP USIA <span class="text-gold">55 - 75</span>
+                                    TAHUN</b></span>
                         </div>
                         <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
                             <div style="width: 110px;">
@@ -333,7 +334,8 @@
                         <div class="col-lg-6">
                             <div class="section-header mb-1"><span class="h6"><b>SOLUSI HIDUP USIA <span
                                             class="text-gold">55 - 75</span> TAHUN</b></span></div>
-                            <div class="text-center fw-bold small py-1" style="color: var(--navy-primary);margin-bottom: 28px;">
+                            <div class="text-center fw-bold small py-1"
+                                style="color: var(--navy-primary);margin-bottom: 28px;">
                                 100% TERBANTU ASURANSI
                             </div>
 
@@ -442,8 +444,14 @@
                             </div>
 
                             <div class="row row-item">
-                                <div class="col-6 fw-bold small" style="color: var(--navy-primary);">KONTRIBUSI PER
-                                    BULAN</div>
+                                <div class="col-6 fw-bold small" style="color: var(--navy-primary);">
+                                    <select class="form-control form-control-sm p-0 fw-bold w-100 border-0"
+                                        style="color: var(--navy-primary);" id="jenisKontribusi100"
+                                        onchange="return hitungSemua()">
+                                        <option value="Tahun">KONTRIBUSI PER TAHUN</option>
+                                        <option value="Bulan">KONTRIBUSI PER BULAN</option>
+                                    </select>
+                                </div>
                                 <div class="col-6 d-flex align-items-center">
                                     <span class="rp-prefix">RP</span>
                                     <input type="text" id="kontribusi100"
@@ -509,8 +517,15 @@
                                         class="form-control form-input-custom text-end currency-input" placeholder="0"
                                         oninput="formatAndCalculate(this)">
                                 </div>
-                                <div class="col-6 fw-bold small text-end" style="color: var(--navy-primary);">KONTRIBUSI
-                                    PER BULAN</div>
+
+                                <div class="col-6 fw-bold small text-end" style="color: var(--navy-primary);">
+                                    <select class="form-control form-control-sm p-0 fw-bold w-100 border-0 text-end"
+                                        style="color: var(--navy-primary);" id="jenisKontribusiCustom"
+                                        onchange="return hitungSemua()">
+                                        <option value="Tahun">KONTRIBUSI PER TAHUN</option>
+                                        <option value="Bulan">KONTRIBUSI PER BULAN</option>
+                                    </select>
+                                </div>
                             </div>
 
                             <div class="row row-item">
@@ -654,18 +669,24 @@
             // 4. Simulasi Kebutuhan (Kiri: 100% Terbantu Asuransi)
             document.getElementById('sim100Tahun').textContent = formatRupiah(kebutuhanTahunFuture);
             document.getElementById('sim100Total').textContent = formatRupiah(totalKebFuture);
+            const jenis100 = document.getElementById('jenisKontribusi100').value;
 
             const kontribusi100Input = parseRupiah(document.getElementById('kontribusi100').value);
             const kontribusi100Efektif = kontribusi100Input > 0
                 ? kontribusi100Input
                 : Math.ceil((kebutuhanTahunFuture / pengali) / 10000) * 10000;
 
+            var totalKontribusi100 = kontribusi100Efektif * masaBayar;
             if (kontribusi100Input === 0) {
-                document.getElementById('kontribusi100').placeholder = formatRupiah(kontribusi100Efektif/12);
+                if (jenis100 == "Tahun") {
+                    document.getElementById('kontribusi100').placeholder = formatRupiah(kontribusi100Efektif);
+                } else {
+                    document.getElementById('kontribusi100').placeholder = formatRupiah(kontribusi100Efektif / 11);
+                    totalKontribusi100 = (kontribusi100Efektif / 11 * 12) * masaBayar;
+                }
             }
 
             document.getElementById('periode100').textContent = masaBayar;
-            const totalKontribusi100 = kontribusi100Efektif * masaBayar;
             document.getElementById('totalKontribusi100').textContent = formatRupiah(totalKontribusi100);
 
             // 5. Simulasi Kebutuhan (Kanan: Custom % Terbantu Asuransi)
@@ -675,18 +696,26 @@
 
             document.getElementById('simCustomTahun').textContent = formatRupiah(simCustomTahun);
             document.getElementById('simCustomTotal').textContent = formatRupiah(simCustomTotal);
+            const jenisCustom = document.getElementById('jenisKontribusiCustom').value;
+
 
             const kontribusiCustomInput = parseRupiah(document.getElementById('kontribusiCustom').value);
             const kontribusiCustomEfektif = kontribusiCustomInput > 0
                 ? kontribusiCustomInput
                 : Math.ceil((simCustomTahun / pengali) / 10000) * 10000;
 
+            var totalKontribusiCustom = kontribusiCustomEfektif * masaBayar;
             if (kontribusiCustomInput === 0) {
-                document.getElementById('kontribusiCustom').placeholder = formatRupiah(kontribusiCustomEfektif/12);
+                if (jenisCustom == "Tahun") {
+                    document.getElementById('kontribusiCustom').placeholder = formatRupiah(kontribusiCustomEfektif);
+                } else {
+                    document.getElementById('kontribusiCustom').placeholder = formatRupiah(kontribusiCustomEfektif / 11);
+                    totalKontribusiCustom = (kontribusiCustomEfektif / 11 * 12) * masaBayar;
+                }
             }
 
             document.getElementById('periodeCustom').textContent = masaBayar;
-            const totalKontribusiCustom = kontribusiCustomEfektif * masaBayar;
+
             document.getElementById('totalKontribusiCustom').textContent = formatRupiah(totalKontribusiCustom);
         }
 
